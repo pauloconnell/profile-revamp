@@ -1,42 +1,81 @@
-import type { Metadata } from "next";
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-
-export const metadata: Metadata = {
-  title: "My Work — Paul O'Connell",
-  description: "Projects and web applications built by Paul O'Connell — Senior Full Stack Developer.",
-};
-
-const knowitallsFeatures = [
-  { label: "Hybrid SSR",         detail: "Refactored SPA into Nuxt 3 hybrid SSR, delivering custom SEO meta tags on dynamic routes with data from both DB and CMS." },
-  { label: "Auth0 Auth",         detail: "Full authentication flow with Auth0, bearer token handling on API requests, and inline user sign-up." },
-  { label: "Custom Booking",     detail: "In-house built two-sided booking calendar with click-and-drag availability setting." },
-  { label: "Chat Messaging",     detail: "Authenticated chat inbox — only users with an active booking request can contact an expert." },
-  { label: "Stripe Payments",    detail: "Custom Stripe integration for session payments and payouts." },
-  { label: "CMS-Driven Pages",   detail: "Category pages render content from Contentful CMS based on URL, fully SSR." },
-  { label: "Form Validation",    detail: "Custom reactive regex validation on live input plus VeeValidate + Yup on submit." },
-  { label: "Error Monitoring",   detail: "Exceptionless for 24/7 monitoring, Notivue for SSR-friendly toast notifications." },
-  { label: "Automated Testing",  detail: "Nightly and CI/CD automated tests with Testim, unit tests with Jest." },
-];
+import { useState } from "react";
 
 const tags = ["Vue 3", "Nuxt 3", "Pinia", "TypeScript", "Auth0", "Stripe", "Azure", "Exceptionless", "Testim", "Contentful"];
+
+const screenshots = [
+  {
+    src: "/images/profile.png",
+    title: "Dynamic Profile Pages",
+    description: "Profile pages render expert bio, links, videos and availability from the database based on URL. SSR populates custom SEO meta tags server-side.",
+  },
+  {
+    src: "/images/SEO.png",
+    title: "Hybrid SSR & Dynamic SEO",
+    description: "Refactored the SPA into a Nuxt 3 hybrid SSR app. Dynamic routes generate custom SEO meta tags with data pulled from both the database and Contentful CMS.",
+  },
+  {
+    src: "/images/category.png",
+    title: "CMS-Driven Category Pages",
+    description: "Category pages render content from Contentful CMS based on the URL — fully server-side rendered for SEO and performance.",
+  },
+  {
+    src: "/images/chatMessaging.png",
+    title: "Authenticated Chat Messaging",
+    description: "Custom in-house chat inbox. Only authenticated users with an active booking request can contact an expert. Manages requested and booked sessions per client.",
+  },
+  {
+    src: "/images/booking.png",
+    title: "Integrated Custom Booking Calendar",
+    description: "In-house built booking interface with inline user sign-up. Users can research an expert, check availability, and book a session without leaving the page.",
+  },
+  {
+    src: "/images/availability.png",
+    title: "Availability Setting Interface",
+    description: "Intuitive click-and-drag calendar for experts to set their weekly availability. Two-sided — syncs with the booking calendar in real time.",
+  },
+  {
+    src: "/images/settings.png",
+    title: "User Settings Pages",
+    description: "Full settings suite: notifications, user profile, payment (credit card details via Stripe), transaction history, and Stripe payouts.",
+  },
+  {
+    src: "/images/validation.png",
+    title: "Form Validation",
+    description: "Custom reactive validation using regex on live user input, combined with VeeValidate and the Yup library for schema-based validation on submit.",
+  },
+  {
+    src: "/images/auth0SignUp.png",
+    title: "Streamlined User Sign-Up",
+    description: "Quick inline sign-up flow — users can browse, select an expert, and confirm availability before being prompted to register, reducing drop-off.",
+  },
+];
 
 const otherProjects = [
   {
     title: "Test Center",
     description: "Product knowledge app used across multiple retail store locations. Delivers item-specific information and organises similar models to increase sales conversions.",
     href: "https://pauloconnell.github.io/testCenter/",
+    img: "/images/testCenter.png",
     tags: ["React", "JavaScript"],
   },
   {
     title: "M.R. Pro Construction",
     description: "Landing page for McLaren Rouse Pro Construction — a local construction company.",
     href: "https://mrproconstruction.glitch.me/",
+    img: "/images/mrPro.png",
     tags: ["HTML", "CSS", "JavaScript"],
   },
 ];
 
 export default function WorkPage() {
+  const [activeCard, setActiveCard] = useState<string | null>(null);
+
+  const handleCardClick = (src: string) => {
+    setActiveCard(prev => prev === src ? null : src);
+  };
   return (
     <>
       {/* ── Header ── */}
@@ -53,81 +92,81 @@ export default function WorkPage() {
       {/* ── Featured: KnowItAlls ── */}
       <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
         <div className="section-wrapper">
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "2rem" }}>
+
+          {/* Header */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
             <span className="tag">Featured Project</span>
-            <span style={{ fontSize: "0.8rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}>2022 – present</span>
+            <span style={{ fontSize: "0.8rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}>2022 – 2024</span>
+          </div>
+          <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2.2rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "0.75rem" }}>
+            K Innovations — knowitalls.com
+          </h2>
+          <p style={{ color: "var(--muted)", lineHeight: 1.8, marginBottom: "1rem", fontSize: "0.95rem", maxWidth: "720px" }}>
+            Peer-to-peer e-commerce platform connecting experts with learners for live video sessions.
+            Responsible for all aspects of the front end — architecture, performance, UX, SSR refactor, and deployment.
+            The startup has since wound down.
+          </p>
+
+          {/* Tech tags */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "3rem" }}>
+            {tags.map(t => <span key={t} className="tag">{t}</span>)}
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "start" }} className="work-grid">
-            {/* Left: info */}
-            <div>
-              <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2.2rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "0.75rem" }}>
-                www.knowitalls.com
-              </h2>
-              <p style={{ color: "var(--muted)", lineHeight: 1.8, marginBottom: "1.5rem", fontSize: "0.95rem" }}>
-                Peer-to-peer e-commerce platform connecting experts with learners for live video sessions.
-                Responsible for all aspects of the front end — from architecture and performance to UX and deployment.
-              </p>
-
-              {/* Tech tags */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "2rem" }}>
-                {tags.map(t => <span key={t} className="tag">{t}</span>)}
-              </div>
-
-              <a
-                href="https://www.knowitalls.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  padding: "0.6rem 1.25rem",
-                  borderRadius: "8px",
-                  background: "var(--accent)",
-                  color: "#fff",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                }}
-              >
-                Visit Site →
-              </a>
-            </div>
-
-            {/* Right: screenshot */}
-            <div style={{ borderRadius: "12px", overflow: "hidden", border: "1px solid var(--border)", aspectRatio: "16/10", position: "relative", background: "var(--surface)" }}>
-              <Image
-                src="https://res.cloudinary.com/pollie/image/upload/v1726776409/homepage_flzeh0.png"
-                alt="KnowItAlls homepage"
-                fill
-                style={{ objectFit: "cover", objectPosition: "top" }}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Features grid */}
-          <div style={{ marginTop: "3rem", paddingTop: "2.5rem", borderTop: "1px solid var(--border)" }}>
-            <h3 style={{ fontSize: "1rem", fontWeight: 600, marginBottom: "1.5rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              Key Features
-            </h3>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "1rem" }}>
-              {knowitallsFeatures.map(({ label, detail }) => (
+          {/* Screenshot + description cards */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "1.25rem" }}>
+            {screenshots.map(({ src, title, description }) => {
+              const isActive = activeCard === src;
+              return (
                 <div
-                  key={label}
+                  key={src}
+                  onClick={() => handleCardClick(src)}
                   style={{
-                    padding: "1rem",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border)",
+                    borderRadius: "10px",
+                    border: `1px solid ${isActive ? "var(--accent)" : "var(--border)"}`,
                     background: "var(--surface)",
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                    boxShadow: isActive ? "0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)" : "none",
                   }}
                 >
-                  <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--accent)", marginBottom: "0.4rem" }}>{label}</div>
-                  <div style={{ fontSize: "0.82rem", color: "var(--muted)", lineHeight: 1.6 }}>{detail}</div>
+                  <div style={{
+                    position: "relative",
+                    background: "var(--surface-raised)",
+                    overflow: "hidden",
+                    aspectRatio: isActive ? "auto" : "16/10",
+                    height: isActive ? "420px" : undefined,
+                    transition: "height 0.4s ease",
+                  }}>
+                    <Image
+                      src={src}
+                      alt={title}
+                      fill
+                      style={{
+                        objectFit: isActive ? "contain" : "cover",
+                        objectPosition: "top",
+                        transition: "transform 0.4s ease, object-fit 0.4s ease",
+                        transform: isActive ? "scale(1)" : "scale(1)",
+                      }}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </div>
+                  <div style={{ padding: "1rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.4rem" }}>
+                      <h3 style={{ fontSize: "0.9rem", fontWeight: 600, color: isActive ? "var(--accent)" : "var(--foreground)" }}>
+                        {title}
+                      </h3>
+                      <span style={{ fontSize: "0.75rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}>
+                        {isActive ? "click to close" : "click to expand"}
+                      </span>
+                    </div>
+                    <p style={{ fontSize: "0.82rem", color: "var(--muted)", lineHeight: 1.65 }}>
+                      {description}
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -136,7 +175,7 @@ export default function WorkPage() {
       <section className="section-wrapper">
         <h2 style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.6rem)", fontWeight: 700, marginBottom: "2rem" }}>Other Projects</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
-          {otherProjects.map(({ title, description, href, tags: ptags }) => (
+          {otherProjects.map(({ title, description, href, img, tags: ptags }) => (
             <a
               key={title}
               href={href}
@@ -144,25 +183,30 @@ export default function WorkPage() {
               rel="noopener noreferrer"
               style={{
                 display: "block",
-                padding: "1.25rem",
                 borderRadius: "10px",
                 border: "1px solid var(--border)",
                 background: "var(--surface)",
                 textDecoration: "none",
+                overflow: "hidden",
                 transition: "border-color 0.2s ease",
               }}
               onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--accent)")}
               onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}
             >
-              <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--foreground)", marginBottom: "0.5rem" }}>{title}</h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: 1.6, marginBottom: "1rem" }}>{description}</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                {ptags.map(t => <span key={t} className="tag" style={{ fontSize: "0.7rem" }}>{t}</span>)}
+              <div style={{ aspectRatio: "16/9", position: "relative", background: "var(--surface-raised)" }}>
+                <Image src={img} alt={title} fill style={{ objectFit: "cover", objectPosition: "top" }} sizes="(max-width: 768px) 100vw, 33vw" />
+              </div>
+              <div style={{ padding: "1.25rem" }}>
+                <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--foreground)", marginBottom: "0.5rem" }}>{title}</h3>
+                <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: 1.6, marginBottom: "1rem" }}>{description}</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                  {ptags.map(t => <span key={t} className="tag" style={{ fontSize: "0.7rem" }}>{t}</span>)}
+                </div>
               </div>
             </a>
           ))}
 
-          {/* GitHub CTA card */}
+          {/* GitHub CTA */}
           <a
             href="https://github.com/pauloconnell"
             target="_blank"
@@ -175,10 +219,10 @@ export default function WorkPage() {
               padding: "1.25rem",
               borderRadius: "10px",
               border: "1px dashed var(--border)",
-              background: "transparent",
               textDecoration: "none",
               gap: "0.5rem",
               transition: "border-color 0.2s ease",
+              minHeight: "160px",
             }}
             onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--accent)")}
             onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}
@@ -188,12 +232,6 @@ export default function WorkPage() {
           </a>
         </div>
       </section>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .work-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </>
   );
 }
