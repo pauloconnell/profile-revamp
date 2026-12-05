@@ -45,87 +45,42 @@ const contacts = [
 export default function ContactPage() {
   return (
     <section className="section-wrapper">
-      <div style={{ maxWidth: "640px", margin: "0 auto", textAlign: "center" }}>
+      <div className="mx-auto max-w-[640px] text-center">
 
-        <span className="tag" style={{ marginBottom: "1.5rem", display: "inline-block" }}>
-          Open to opportunities
-        </span>
+        <span className="tag mb-6 inline-block">Open to opportunities</span>
 
         <h1
-          style={{
-            fontSize: "clamp(1.8rem, 4vw, 3rem)",
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
-            marginBottom: "1rem",
-          }}
+          className="mb-4 font-extrabold tracking-[-0.03em]"
+          style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
         >
           Get in Touch
         </h1>
 
-        <p style={{ color: "var(--muted)", fontSize: "1rem", lineHeight: 1.8, marginBottom: "3rem" }}>
+        <p className="mb-12 text-[1rem] leading-[1.8] text-muted">
           I&apos;m currently open to new senior full-stack roles. Whether you have a position in mind,
           want to collaborate, or just want to connect — feel free to reach out.
         </p>
 
-        {/* Contact cards */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div className="flex flex-col gap-4">
           {contacts.map(({ label, handle, href, description, icon }) => (
             <a
               key={label}
               href={href}
               target={label !== "Email" ? "_blank" : undefined}
               rel="noopener noreferrer"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1.25rem",
-                padding: "1.25rem 1.5rem",
-                borderRadius: "12px",
-                border: "1px solid var(--border)",
-                background: "var(--surface)",
-                textDecoration: "none",
-                transition: "border-color 0.2s ease, background 0.2s ease",
-                textAlign: "left",
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
-                (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--accent) 5%, var(--surface))";
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-                (e.currentTarget as HTMLElement).style.background = "var(--surface)";
-              }}
+              className="flex items-center gap-5 rounded-xl border border-border bg-surface px-6 py-5 text-left no-underline transition-[border-color,background] duration-200 hover:border-accent"
+              style={{ ["--hover-bg" as string]: "color-mix(in srgb, var(--accent) 5%, var(--surface))" }}
             >
-              {/* Icon */}
-              <div
-                style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "10px",
-                  border: "1px solid var(--border)",
-                  background: "var(--surface-raised)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--accent)",
-                  flexShrink: 0,
-                }}
-              >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-border bg-surface-raised text-accent">
                 {icon}
               </div>
 
-              {/* Text */}
-              <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 600, fontSize: "0.95rem", color: "var(--foreground)", marginBottom: "0.2rem" }}>
-                  {label}
-                </div>
-                <div style={{ fontSize: "0.82rem", color: "var(--muted)" }}>{description}</div>
+              <div className="flex-1">
+                <div className="mb-0.5 text-[0.95rem] font-semibold text-foreground">{label}</div>
+                <div className="text-[0.82rem] text-muted">{description}</div>
               </div>
 
-              {/* Handle */}
-              <div style={{ fontSize: "0.8rem", color: "var(--accent)", fontFamily: "var(--font-geist-mono)", flexShrink: 0 }}>
-                {handle}
-              </div>
+              <div className="shrink-0 font-mono text-[0.8rem] text-accent">{handle}</div>
             </a>
           ))}
         </div>

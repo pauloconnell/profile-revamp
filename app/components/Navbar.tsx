@@ -37,8 +37,8 @@ function MoonIcon() {
 }
 
 export default function Navbar() {
-  const pathname            = usePathname();
-  const { theme, toggle }   = useTheme();
+  const pathname          = usePathname();
+  const { theme, toggle } = useTheme();
   const [mounted,  setMounted]  = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,11 +65,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-[1100px] items-center justify-between px-6">
 
-        <Link
-          href="/"
-          className="text-[0.95rem] font-semibold tracking-tight"
-          style={{ color: "var(--accent)" }}
-        >
+        <Link href="/" className="text-[0.95rem] font-semibold tracking-tight text-accent">
           Paul O&apos;Connell
         </Link>
 
@@ -81,10 +77,7 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
-                className="relative px-3 py-1.5 text-sm rounded-md transition-colors duration-200"
-                style={{ color: isActive ? "var(--foreground)" : "var(--muted)", fontWeight: isActive ? 500 : 400 }}
-                onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLElement).style.color = "var(--foreground)"; }}
-                onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLElement).style.color = "var(--muted)"; }}
+                className={`relative px-3 py-1.5 text-sm rounded-md transition-colors duration-200 hover:text-foreground ${isActive ? "text-foreground font-medium" : "text-muted font-normal"}`}
               >
                 {label}
                 <span
@@ -99,10 +92,7 @@ export default function Navbar() {
             <button
               onClick={toggle}
               aria-label="Toggle theme"
-              className="ml-3 flex h-8 w-8 items-center justify-center rounded-lg transition-colors duration-200"
-              style={{ border: "1px solid var(--border)", background: "var(--surface-raised)", color: "var(--muted)" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--foreground)"; (e.currentTarget as HTMLElement).style.borderColor = "var(--muted)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--muted)";      (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; }}
+              className="ml-3 flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-raised text-muted transition-colors duration-200 hover:text-foreground hover:border-muted"
             >
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -115,8 +105,7 @@ export default function Navbar() {
             <button
               onClick={toggle}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-lg"
-              style={{ border: "1px solid var(--border)", background: "var(--surface-raised)", color: "var(--muted)" }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-raised text-muted"
             >
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -124,12 +113,11 @@ export default function Navbar() {
           <button
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle menu"
-            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg"
-            style={{ border: "1px solid var(--border)", background: "var(--surface-raised)" }}
+            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-raised"
           >
-            <span className="block h-px w-4 transition-all duration-200" style={{ background: "var(--muted)", transform: menuOpen ? "rotate(45deg) translate(2px, 2px)" : "none" }} />
-            <span className="block h-px w-4 transition-all duration-200" style={{ background: "var(--muted)", opacity: menuOpen ? 0 : 1 }} />
-            <span className="block h-px w-4 transition-all duration-200" style={{ background: "var(--muted)", transform: menuOpen ? "rotate(-45deg) translate(2px, -2px)" : "none" }} />
+            <span className="block h-px w-4 bg-muted transition-all duration-200" style={{ transform: menuOpen ? "rotate(45deg) translate(2px, 2px)" : "none" }} />
+            <span className="block h-px w-4 bg-muted transition-all duration-200" style={{ opacity: menuOpen ? 0 : 1 }} />
+            <span className="block h-px w-4 bg-muted transition-all duration-200" style={{ transform: menuOpen ? "rotate(-45deg) translate(2px, -2px)" : "none" }} />
           </button>
         </div>
       </nav>
@@ -137,8 +125,8 @@ export default function Navbar() {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div
-          className="md:hidden px-6 pb-4 flex flex-col gap-1"
-          style={{ borderTop: "1px solid var(--border)", background: "color-mix(in srgb, var(--surface) 95%, transparent)", backdropFilter: "blur(16px)" }}
+          className="md:hidden px-6 pb-4 flex flex-col gap-1 border-t border-border"
+          style={{ background: "color-mix(in srgb, var(--surface) 95%, transparent)", backdropFilter: "blur(16px)" }}
         >
           {links.map(({ href, label }) => {
             const isActive = pathname === href;

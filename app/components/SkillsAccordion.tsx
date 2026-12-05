@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 
-type SkillKey = keyof typeof feSkills | keyof typeof beSkills;
-
 const feSkills = {
   "React, Redux & Next.js": "Expert in building dynamic, responsive, data-rich applications using React, Next.js, and Redux for state management as well as the Context API. Proficient with React hooks, custom hooks, and middleware implementations.",
   "Vue 3, Pinia & Nuxt 3": "Expert in building scalable applications with Vue 3 and Nuxt 3, leveraging Pinia for state management. Skilled in composables, dynamic routing, and SSR/CSR hybrids to deliver fast, SEO-friendly experiences.",
@@ -32,48 +30,21 @@ const beSkills = {
 function AccordionItem({ label, detail }: { label: string; detail: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ borderBottom: "1px solid var(--border)" }}>
+    <div className="border-b border-border">
       <button
         onClick={() => setOpen(o => !o)}
-        style={{
-          width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "0.85rem 0",
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-          color: "var(--foreground)",
-          fontSize: "0.95rem",
-          fontWeight: 500,
-          textAlign: "left",
-          gap: "1rem",
-        }}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 bg-transparent py-[0.85rem] text-left text-[0.95rem] font-medium text-foreground"
       >
         <span>{label}</span>
         <span
-          style={{
-            color: "var(--accent)",
-            fontSize: "1.1rem",
-            lineHeight: 1,
-            transition: "transform 0.2s ease",
-            transform: open ? "rotate(45deg)" : "rotate(0deg)",
-            flexShrink: 0,
-          }}
+          className="shrink-0 text-[1.1rem] leading-none text-accent transition-transform duration-200"
+          style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
         >
           +
         </span>
       </button>
       {open && (
-        <p
-          style={{
-            padding: "0 0 1rem",
-            color: "var(--muted)",
-            fontSize: "0.9rem",
-            lineHeight: 1.7,
-          }}
-        >
+        <p className="pb-4 text-[0.9rem] leading-[1.7] text-muted">
           {detail}
         </p>
       )}
@@ -90,39 +61,24 @@ export default function SkillsAccordion() {
 
   return (
     <section className="section-wrapper">
-      <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+      <div className="mx-auto max-w-[720px]">
 
-        <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", marginBottom: "0.5rem" }}>Tech Stack</h2>
-        <p style={{ color: "var(--muted)", marginBottom: "2rem", fontSize: "0.95rem" }}>
+        <h2 className="mb-2" style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)" }}>Tech Stack</h2>
+        <p className="mb-8 text-[0.95rem] text-muted">
           {summary}{" "}
-          <Link href="/about#certifications" style={{ color: "var(--accent)" }}>View certifications →</Link>
+          <Link href="/about#certifications" className="text-accent">View certifications →</Link>
         </p>
 
         {/* Tab switcher */}
-        <div
-          style={{
-            display: "inline-flex",
-            borderRadius: "8px",
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            padding: "3px",
-            marginBottom: "1.5rem",
-          }}
-        >
+        <div className="mb-6 inline-flex rounded-lg border border-border bg-surface p-[3px]">
           {(["fe", "be"] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
+              className="cursor-pointer rounded-md border-none px-5 py-[0.4rem] text-[0.875rem] font-medium transition-[background,color] duration-200"
               style={{
-                padding: "0.4rem 1.2rem",
-                borderRadius: "6px",
-                border: "none",
-                cursor: "pointer",
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                transition: "background 0.2s ease, color 0.2s ease",
                 background: tab === t ? "var(--accent)" : "transparent",
-                color: tab === t ? "#fff" : "var(--muted)",
+                color:      tab === t ? "#fff" : "var(--muted)",
               }}
             >
               {t === "fe" ? "Front End" : "Back End"}
@@ -130,7 +86,6 @@ export default function SkillsAccordion() {
           ))}
         </div>
 
-        {/* Accordion */}
         <div>
           {Object.entries(skills).map(([label, detail]) => (
             <AccordionItem key={label} label={label} detail={detail} />

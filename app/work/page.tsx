@@ -73,96 +73,91 @@ const otherProjects = [
 export default function WorkPage() {
   const [activeCard, setActiveCard] = useState<string | null>(null);
 
-  const handleCardClick = (src: string) => {
-    setActiveCard(prev => prev === src ? null : src);
-  };
   return (
     <>
-      {/* ── Header ── */}
-      <section className="section-wrapper" style={{ paddingBottom: "2rem" }}>
-        <span className="tag" style={{ marginBottom: "1rem", display: "inline-block" }}>Portfolio</span>
-        <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "1rem" }}>
+      {/* Header */}
+      <section className="section-wrapper !pb-8">
+        <span className="tag mb-4 inline-block">Portfolio</span>
+        <h1
+          className="mb-4 font-extrabold tracking-[-0.03em]"
+          style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
+        >
           My Work
         </h1>
-        <p style={{ color: "var(--muted)", maxWidth: "560px", fontSize: "1rem", lineHeight: 1.7 }}>
+        <p className="max-w-[560px] text-[1rem] leading-[1.7] text-muted">
           Modern, responsive web applications built with today&apos;s top full-stack frameworks.
         </p>
       </section>
 
-      {/* ── Featured: KnowItAlls ── */}
-      <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      {/* Featured: KnowItAlls */}
+      <section className="border-t border-b border-border">
         <div className="section-wrapper">
 
-          {/* Header */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
+          <div className="mb-3 flex items-center gap-3">
             <span className="tag">Featured Project</span>
-            <span style={{ fontSize: "0.8rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}>2022 – 2024</span>
+            <span className="font-mono text-[0.8rem] text-muted">2022 – 2024</span>
           </div>
-          <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2.2rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "0.75rem" }}>
+          <h2
+            className="mb-3 font-extrabold tracking-[-0.03em]"
+            style={{ fontSize: "clamp(1.4rem, 3vw, 2.2rem)" }}
+          >
             K Innovations — knowitalls.com
           </h2>
-          <p style={{ color: "var(--muted)", lineHeight: 1.8, marginBottom: "1rem", fontSize: "0.95rem", maxWidth: "720px" }}>
+          <p className="mb-4 max-w-[720px] text-[0.95rem] leading-[1.8] text-muted">
             Peer-to-peer e-commerce platform connecting experts with learners for live video sessions.
             Responsible for all aspects of the front end — architecture, performance, UX, SSR refactor, and deployment.
             The startup has since wound down.
           </p>
 
-          {/* Tech tags */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "3rem" }}>
+          <div className="mb-12 flex flex-wrap gap-2">
             {tags.map(t => <span key={t} className="tag">{t}</span>)}
           </div>
 
-          {/* Screenshot + description cards */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "1.25rem" }}>
+          <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))" }}>
             {screenshots.map(({ src, title, description }) => {
               const isActive = activeCard === src;
               return (
                 <div
                   key={src}
-                  onClick={() => handleCardClick(src)}
+                  onClick={() => setActiveCard(prev => prev === src ? null : src)}
+                  className="cursor-pointer overflow-hidden rounded-[10px] bg-surface transition-[border-color,box-shadow] duration-200"
                   style={{
-                    borderRadius: "10px",
-                    border: `1px solid ${isActive ? "var(--accent)" : "var(--border)"}`,
-                    background: "var(--surface)",
-                    overflow: "hidden",
-                    cursor: "pointer",
-                    transition: "border-color 0.2s ease, box-shadow 0.2s ease",
-                    boxShadow: isActive ? "0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)" : "none",
+                    border:     `1px solid ${isActive ? "var(--accent)" : "var(--border)"}`,
+                    boxShadow:  isActive ? "0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)" : "none",
                   }}
                 >
-                  <div style={{
-                    position: "relative",
-                    background: "var(--surface-raised)",
-                    overflow: "hidden",
-                    aspectRatio: isActive ? "auto" : "16/10",
-                    height: isActive ? "420px" : undefined,
-                    transition: "height 0.4s ease",
-                  }}>
+                  <div
+                    className="relative overflow-hidden bg-surface-raised transition-[height] duration-300"
+                    style={{
+                      aspectRatio: isActive ? undefined : "16/10",
+                      height:      isActive ? "420px" : undefined,
+                    }}
+                  >
                     <Image
                       src={src}
                       alt={title}
                       fill
+                      className="transition-[transform,object-fit] duration-300"
                       style={{
-                        objectFit: isActive ? "contain" : "cover",
+                        objectFit:      isActive ? "contain" : "cover",
                         objectPosition: "top",
-                        transition: "transform 0.4s ease, object-fit 0.4s ease",
-                        transform: isActive ? "scale(1)" : "scale(1)",
                       }}
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>
-                  <div style={{ padding: "1rem" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.4rem" }}>
-                      <h3 style={{ fontSize: "0.9rem", fontWeight: 600, color: isActive ? "var(--accent)" : "var(--foreground)" }}>
+                  <div className="p-4">
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <h3
+                        className="text-[0.9rem] font-semibold"
+                        style={{ color: isActive ? "var(--accent)" : "var(--foreground)" }}
+                      >
                         {title}
                       </h3>
-                      <span style={{ fontSize: "0.75rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}>
+                      <span className="font-mono text-[0.75rem] text-muted">
                         {isActive ? "click to close" : "click to expand"}
                       </span>
                     </div>
-                    <p style={{ fontSize: "0.82rem", color: "var(--muted)", lineHeight: 1.65 }}>
-                      {description}
-                    </p>
+                    <p className="text-[0.82rem] leading-[1.65] text-muted">{description}</p>
                   </div>
                 </div>
               );
@@ -171,36 +166,31 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* ── Other Projects ── */}
+      {/* Other Projects */}
       <section className="section-wrapper">
-        <h2 style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.6rem)", fontWeight: 700, marginBottom: "2rem" }}>Other Projects</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
+        <h2
+          className="mb-8 font-bold"
+          style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.6rem)" }}
+        >
+          Other Projects
+        </h2>
+        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
           {otherProjects.map(({ title, description, href, img, tags: ptags }) => (
             <a
               key={title}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: "block",
-                borderRadius: "10px",
-                border: "1px solid var(--border)",
-                background: "var(--surface)",
-                textDecoration: "none",
-                overflow: "hidden",
-                transition: "border-color 0.2s ease",
-              }}
-              onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--accent)")}
-              onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}
+              className="block overflow-hidden rounded-[10px] border border-border bg-surface no-underline transition-[border-color] duration-200 hover:border-accent"
             >
-              <div style={{ aspectRatio: "16/9", position: "relative", background: "var(--surface-raised)" }}>
-                <Image src={img} alt={title} fill style={{ objectFit: "cover", objectPosition: "top" }} sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="relative aspect-[16/9] bg-surface-raised">
+                <Image src={img} alt={title} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
               </div>
-              <div style={{ padding: "1.25rem" }}>
-                <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--foreground)", marginBottom: "0.5rem" }}>{title}</h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: 1.6, marginBottom: "1rem" }}>{description}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                  {ptags.map(t => <span key={t} className="tag" style={{ fontSize: "0.7rem" }}>{t}</span>)}
+              <div className="p-5">
+                <h3 className="mb-2 text-[1rem] font-semibold text-foreground">{title}</h3>
+                <p className="mb-4 text-[0.85rem] leading-[1.6] text-muted">{description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {ptags.map(t => <span key={t} className="tag text-[0.7rem]">{t}</span>)}
                 </div>
               </div>
             </a>
@@ -211,24 +201,10 @@ export default function WorkPage() {
             href="https://github.com/pauloconnell"
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "1.25rem",
-              borderRadius: "10px",
-              border: "1px dashed var(--border)",
-              textDecoration: "none",
-              gap: "0.5rem",
-              transition: "border-color 0.2s ease",
-              minHeight: "160px",
-            }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--accent)")}
-            onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}
+            className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-border p-5 no-underline transition-[border-color] duration-200 hover:border-accent"
           >
-            <span style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--foreground)" }}>More on GitHub</span>
-            <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>github.com/pauloconnell →</span>
+            <span className="text-[0.95rem] font-semibold text-foreground">More on GitHub</span>
+            <span className="text-[0.82rem] text-muted">github.com/pauloconnell →</span>
           </a>
         </div>
       </section>

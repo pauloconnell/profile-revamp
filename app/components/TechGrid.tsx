@@ -23,49 +23,21 @@ const icons = [
 
 export default function TechGrid() {
   return (
-    <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-      <div className="section-wrapper" style={{ paddingBlock: "3.5rem" }}>
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "0.75rem",
-            fontFamily: "var(--font-geist-mono)",
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            color: "var(--muted)",
-            marginBottom: "2rem",
-          }}
-        >
+    <section className="border-t border-b border-border">
+      <div className="section-wrapper !py-14">
+        <p className="mb-8 text-center font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
           Technologies &amp; Tools
         </p>
 
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: "1.25rem",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-5">
           {icons.map(({ src, title }) => (
             <div
               key={title}
               title={title}
-              style={{
-                width: "52px",
-                height: "52px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "10px",
-                border: "1px solid var(--border)",
-                background: "var(--surface)",
-                padding: "8px",
-                transition: "border-color 0.2s ease, transform 0.2s ease",
-              }}
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-[10px] border border-border bg-surface p-2 transition-[border-color,transform] duration-200 hover:border-muted hover:-translate-y-0.5"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={title} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+              <img src={src} alt={title} className="h-full w-full object-contain" />
             </div>
           ))}
         </div>

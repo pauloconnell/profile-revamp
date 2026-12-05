@@ -41,54 +41,34 @@ const certs = [
 
 export default function CertGrid() {
   return (
-    <section id="certifications" style={{ borderTop: "1px solid var(--border)" }}>
+    <section id="certifications" className="border-t border-border">
       <div className="section-wrapper">
-        <span className="tag" style={{ marginBottom: "1rem", display: "inline-block" }}>freeCodeCamp · OpenJS · Linux Foundation</span>
-        <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", marginBottom: "0.5rem" }}>Certifications</h2>
-        <p style={{ color: "var(--muted)", marginBottom: "3rem", fontSize: "0.95rem", maxWidth: "600px" }}>
+        <span className="tag mb-4 inline-block">freeCodeCamp · OpenJS · Linux Foundation</span>
+        <h2 className="mb-2" style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)" }}>Certifications</h2>
+        <p className="mb-12 max-w-[600px] text-[0.95rem] text-muted">
           Full Stack M.E.R.N. certification — 1800 hours across 6 disciplines — plus an OpenJS Node.js certification from the Linux Foundation.
         </p>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: "1rem",
-          }}
-        >
+        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
           {certs.map(({ title, detail, href, extra, highlight }) => (
             <div
               key={title}
+              className="flex flex-col gap-2 rounded-[10px] p-5"
               style={{
-                borderRadius: "10px",
-                border: `1px solid ${highlight ? "var(--accent)" : "var(--border)"}`,
+                border:     `1px solid ${highlight ? "var(--accent)" : "var(--border)"}`,
                 background: highlight ? "color-mix(in srgb, var(--accent) 6%, var(--surface))" : "var(--surface)",
-                padding: "1.25rem",
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.5rem",
               }}
             >
-              <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: highlight ? "var(--accent)" : "var(--foreground)" }}>
+              <h3 className={`text-[0.95rem] font-semibold ${highlight ? "text-accent" : "text-foreground"}`}>
                 {title}
               </h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: 1.6, flex: 1 }}>{detail}</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "0.5rem" }}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: "0.8rem", color: "var(--accent)", fontFamily: "var(--font-geist-mono)" }}
-                >
+              <p className="flex-1 text-[0.85rem] leading-[1.6] text-muted">{detail}</p>
+              <div className="mt-2 flex flex-col gap-1">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.8rem] text-accent">
                   View Certificate →
                 </a>
                 {extra && (
-                  <a
-                    href={extra.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ fontSize: "0.8rem", color: "var(--muted)", fontFamily: "var(--font-geist-mono)" }}
-                  >
+                  <a href={extra.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.8rem] text-muted">
                     {extra.label} →
                   </a>
                 )}
