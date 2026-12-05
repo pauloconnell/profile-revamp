@@ -55,6 +55,14 @@ const screenshots = [
 
 const otherProjects = [
   {
+    title: "Hemlock Valley Trails",
+    description: "Built for a non-profit trail association. Architected an AI pipeline so trained volunteers can prompt the AI to update site content — changes auto-deploy to the live site via GitHub Actions.",
+    href: "https://hemlockvalleytrails.ca/",
+    img: "/images/HemlockValley.png",
+    tags: ["Next.js", "React", "GitHub Actions", "Cloudflare", "AI"],
+    externalLink: true,
+  },
+  {
     title: "Test Center",
     description: "Product knowledge app used across multiple retail store locations. Delivers item-specific information and organises similar models to increase sales conversions.",
     href: "https://pauloconnell.github.io/testCenter/",
@@ -210,25 +218,34 @@ export default function WorkPage() {
           Other Projects
         </h2>
         <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
-          {otherProjects.map(({ title, description, href, img, tags: ptags }) => (
-            <a
+          {otherProjects.map(({ title, description, href, img, tags: ptags, externalLink }) => (
+            <div
               key={title}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block overflow-hidden rounded-[10px] border border-border bg-surface no-underline transition-[border-color] duration-200 hover:border-accent"
+              className="overflow-hidden rounded-[10px] border border-border bg-surface transition-[border-color] duration-200 hover:border-accent"
             >
-              <div className="relative aspect-[16/9] bg-surface-raised">
-                <Image src={img} alt={title} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
+              <div
+                className="group relative aspect-[16/9] bg-surface-raised overflow-hidden"
+                style={{ cursor: externalLink ? "pointer" : "zoom-in" }}
+                onClick={() => externalLink ? window.open(href, "_blank") : setLightbox({ src: img, title })}
+              >
+                <Image src={img} alt={title} fill className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/20">
+                  <span className="rounded-full bg-black/60 px-3 py-1 text-[0.75rem] text-[#fff] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    {externalLink ? "visit site" : "click to expand"}
+                  </span>
+                </div>
               </div>
               <div className="p-5">
                 <h3 className="mb-2 text-[1rem] font-semibold text-foreground">{title}</h3>
-                <p className="mb-4 text-[0.85rem] leading-[1.6] text-muted">{description}</p>
-                <div className="flex flex-wrap gap-1.5">
+                <p className="mb-3 text-[0.85rem] leading-[1.6] text-muted">{description}</p>
+                <div className="mb-4 flex flex-wrap gap-1.5">
                   {ptags.map(t => <span key={t} className="tag text-[0.7rem]">{t}</span>)}
                 </div>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-[0.82rem] font-medium text-accent">
+                  View Project →
+                </a>
               </div>
-            </a>
+            </div>
           ))}
 
           <a
