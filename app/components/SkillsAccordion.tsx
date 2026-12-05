@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const feSkills = {
-  "React, Redux & Next.js": "Expert in building dynamic, responsive, data-rich applications using React, Next.js, and Redux for state management as well as the Context API. Proficient with React hooks, custom hooks, and middleware implementations.",
+  "React, Redux & Next.js": "React, Next.js & Modern Architecture - Specializing in full-stack React and Next.js App Router applications using Server Components, Server Actions, SSR, SSG, and Suspense streaming. Experienced with modern caching and revalidation strategies, Redux, Context API, custom hooks, and edge middleware.",
   "Vue 3, Pinia & Nuxt 3": "Expert in building scalable applications with Vue 3 and Nuxt 3, leveraging Pinia for state management. Skilled in composables, dynamic routing, and SSR/CSR hybrids to deliver fast, SEO-friendly experiences.",
   "HTML & CSS": "Expert in semantic, accessible HTML and responsive layouts with Tailwind, Bootstrap, and Sass. Proficient in modular CSS architecture, responsive grid systems, and accessibility standards.",
   "JavaScript (ES6+)": "Expert in modern JavaScript with deep experience in functional programming, OOP, and modular architecture. Proficient in closures, async/await, and event-driven programming.",
@@ -16,9 +16,10 @@ const feSkills = {
 };
 
 const beSkills = {
+  "Deployment & Hosting": "Deployed production applications across AWS (EC2, S3), Azure, Vercel, and GitHub Pages. Experienced with CI/CD pipelines, environment configuration, and optimising builds for performance and reliability.",
   "Node.js": "Built scalable network applications with Node.js, leveraging its event-driven model to efficiently handle high concurrency and deliver responsive server performance.",
   "MongoDB & Mongoose": "Implemented flexible data solutions with MongoDB and schema-based models with Mongoose to ensure efficient, maintainable data management.",
-  "AWS Deployment": "Deployed applications on AWS using EC2 and S3, creating robust, scalable server environments with reliable cloud infrastructure.",
+  "AWS — MongoDB & EC2": "Deployed and managed MongoDB databases on AWS using EC2 and S3, configuring secure cloud environments for production data storage and scalable backend infrastructure.",
   "Express.js": "Built servers and RESTful APIs with Express.js, implementing secure routing and middleware to deliver efficient request processing.",
   "D3.js": "Created interactive data visualizations with D3.js, transforming complex datasets into insightful, dynamic representations.",
   "Auth0 & OAuth": "Configured Auth0 authentication flows in production, integrating bearer token handling to protect API requests and enforce security standards.",

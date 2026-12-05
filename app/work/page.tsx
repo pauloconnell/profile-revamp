@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const tags = ["Vue 3", "Nuxt 3", "Pinia", "TypeScript", "Auth0", "Stripe", "Azure", "Exceptionless", "Testim", "Contentful"];
 
@@ -70,8 +70,61 @@ const otherProjects = [
   },
 ];
 
+function Lightbox({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      style={{ animation: "fadeIn 0.2s ease" }}
+      onClick={onClose}
+    >
+      <div
+        className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-xl border border-border shadow-2xl"
+        style={{ animation: "scaleIn 0.2s ease" }}
+        onClick={e => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-[#fff] transition-colors hover:bg-black/90"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+
+        <div className="bg-surface px-4 py-2.5 text-[0.85rem] font-medium text-foreground">
+          {title}
+        </div>
+
+        <div className="bg-surface-raised">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={title}
+            className="w-full object-contain"
+            style={{ maxHeight: "80vh" }}
+          />
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+      `}</style>
+    </div>
+  );
+}
+
 export default function WorkPage() {
-  const [activeCard, setActiveCard] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
 
   return (
     <>
@@ -114,54 +167,36 @@ export default function WorkPage() {
           </div>
 
           <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))" }}>
-            {screenshots.map(({ src, title, description }) => {
-              const isActive = activeCard === src;
-              return (
+            {screenshots.map(({ src, title, description }) => (
+              <div
+                key={src}
+                className="overflow-hidden rounded-[10px] border border-border bg-surface transition-[border-color] duration-200 hover:border-accent"
+              >
                 <div
-                  key={src}
-                  onClick={() => setActiveCard(prev => prev === src ? null : src)}
-                  className="cursor-pointer overflow-hidden rounded-[10px] bg-surface transition-[border-color,box-shadow] duration-200"
-                  style={{
-                    border:     `1px solid ${isActive ? "var(--accent)" : "var(--border)"}`,
-                    boxShadow:  isActive ? "0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)" : "none",
-                  }}
+                  className="group relative cursor-zoom-in overflow-hidden bg-surface-raised"
+                  style={{ aspectRatio: "16/10" }}
+                  onClick={() => setLightbox({ src, title })}
                 >
-                  <div
-                    className="relative overflow-hidden bg-surface-raised transition-[height] duration-300"
-                    style={{
-                      aspectRatio: isActive ? undefined : "16/10",
-                      height:      isActive ? "420px" : undefined,
-                    }}
-                  >
-                    <Image
-                      src={src}
-                      alt={title}
-                      fill
-                      className="transition-[transform,object-fit] duration-300"
-                      style={{
-                        objectFit:      isActive ? "contain" : "cover",
-                        objectPosition: "top",
-                      }}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <h3
-                        className="text-[0.9rem] font-semibold"
-                        style={{ color: isActive ? "var(--accent)" : "var(--foreground)" }}
-                      >
-                        {title}
-                      </h3>
-                      <span className="font-mono text-[0.75rem] text-muted">
-                        {isActive ? "click to close" : "click to expand"}
-                      </span>
-                    </div>
-                    <p className="text-[0.82rem] leading-[1.65] text-muted">{description}</p>
+                  <Image
+                    src={src}
+                    alt={title}
+                    fill
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/20">
+                    <span className="rounded-full bg-black/60 px-3 py-1 text-[0.75rem] text-[#fff] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      click to expand
+                    </span>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="p-4">
+                  <h3 className="mb-1 text-[0.9rem] font-semibold text-foreground">{title}</h3>
+                  <p className="text-[0.82rem] leading-[1.65] text-muted">{description}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -196,7 +231,6 @@ export default function WorkPage() {
             </a>
           ))}
 
-          {/* GitHub CTA */}
           <a
             href="https://github.com/pauloconnell"
             target="_blank"
@@ -208,6 +242,8 @@ export default function WorkPage() {
           </a>
         </div>
       </section>
+
+      {lightbox && <Lightbox src={lightbox.src} title={lightbox.title} onClose={() => setLightbox(null)} />}
     </>
   );
 }
