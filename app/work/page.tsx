@@ -63,6 +63,22 @@ const otherProjects = [
     externalLink: true,
   },
   {
+    title: "MainTracker",
+    description: "Built for multi-vehicle and fleet maintenance tracking across cars, trucks, motorcycles, and equipment. Offline-first app with searchable service histories and smart service reminders — keeping maintenance logs accessible anywhere and synced seamlessly via Vercel.",
+    href: "https://maintracker.vercel.app/",
+    img: "/images/maintracker.png",
+    tags: ["Next.js", "React", "MongoDB", "Auth0", "Vercel"],
+    externalLink: true,
+  },
+  {
+    title: "ChorePay",
+    description: "Built to incentivize kids to earn their allowance through completing chores. Multi-child app with smart reminders, searchable activity history, and Auth0 authentication — giving kids clear visibility into how tasks translate into rewards.",
+    href: "https://chorepay.vercel.app/",
+    img: "/images/chorepay.png",
+    tags: ["Next.js", "React", "MongoDB", "Auth0", "Vercel"],
+    externalLink: true,
+  },
+  {
     title: "Test Center",
     description: "Product knowledge app used across multiple retail store locations. Delivers item-specific information and organises similar models to increase sales conversions.",
     href: "https://pauloconnell.github.io/testCenter/",
@@ -156,7 +172,7 @@ export default function WorkPage() {
 
           <div className="mb-3 flex items-center gap-3">
             <span className="tag">Featured Project</span>
-            <span className="font-mono text-[0.8rem] text-muted">2022 – 2024</span>
+            <span className="font-mono text-[0.8rem] text-muted">2021 – 2026</span>
           </div>
           <h2
             className="mb-3 font-extrabold tracking-[-0.03em]"
@@ -165,8 +181,8 @@ export default function WorkPage() {
             K Innovations — knowitalls.com
           </h2>
           <p className="mb-4 max-w-[720px] text-[0.95rem] leading-[1.8] text-muted">
-            Peer-to-peer e-commerce platform connecting experts with learners for live video sessions.
-            Responsible for all aspects of the front end — architecture, performance, UX, SSR refactor, and deployment.
+            As a Senior Software Developer I helped build a peer-to-peer e-commerce platform helping influencers monetize their audience and connecting experts with learners through live video sessions.
+            Responsible for all aspects of architecture, performance, UI, UX, testing, SEO, CMS integration, Google Anaylitics, SSR refactor, and deployment across test enviroment and pushing to production.
             The startup has since wound down.
           </p>
 
