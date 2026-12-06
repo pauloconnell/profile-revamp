@@ -57,7 +57,7 @@ export default function ContactPage() {
         </h1>
 
         <p className="mb-12 text-[1rem] leading-[1.8] text-muted">
-          I&apos;m currently open to new senior full-stack roles. Whether you have a position in mind,
+          I&apos;m currently open potential roles. Whether you have a position in mind,
           want to collaborate, or just want to connect — feel free to reach out.
         </p>
 
