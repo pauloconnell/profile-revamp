@@ -10,10 +10,10 @@ const experiences = [
   { label: "Design Collaboration", detail: "Developing pixel-perfect code from wireframes and collaborating closely with design teams using Sketch and Figma to ensure a seamless, visually appealing user experience." },
   { label: "SEO, GTM & Google Analytics", detail: "Setting up Google Tag Manager and interfacing with Google Analytics, implementing dynamic SEO tags, and monitoring traffic and A/B testing results." },
   { label: "Performance Optimization", detail: "Optimizing website performance using code splitting, image optimization, caching, CDN, lazy hydration, dynamic imports, build tools, and hybrid SSR." },
-  { label: "Hybrid SSR", detail: "Lightning fast — select public pages initially render on the server, then the rest of the app seamlessly loads, shares state, and runs as a normal SPA. The best of both worlds." },
-  { label: "CMS Integration", detail: "Implemented and improved an in-house CMS, and integrated Contentful headless CMS, enabling stakeholders to make content changes independently without development team involvement." },
+  { label: "Hybrid SSR", detail: "Lightning fast — Next.js Full-Stack Hybrid RSC— Interweaves zero-bundle Server Components and Server Functions with interactive client islands for instant server loads, streaming UI, and persistent SPA state.  NUXT: select public pages initially render on the server, then the rest of the app seamlessly loads, shares state, and runs as a normal SPA. The best of both worlds." },
+  { label: "CMS Integration", detail: "Implemented and improved an in-house CMS, and ultimately personally integrated Contentful headless CMS into our codebase, trained marketing team and stakeholders how to use it, enabling them to make content changes independently without development team involvement." },
   { label: "Testing & Monitoring", detail: "Utilizing TDD with Jest unit tests, implementing automated nightly and CI/CD testing using Testim, and integrating Exceptionless for comprehensive monitoring and alerting." },
-  { label: "Marketing Collaboration", detail: "Assisting the Marketing team with A/B testing using Google Analytics to optimize campaign performance and enhance user engagement." },
+  { label: "Marketing Collaboration", detail: "Assisting the Marketing team with A/B testing by personally setting up GTM, Google Analytics and using it to optimize campaign performance and enhance user engagement." },
   { label: "Agile / Scrum", detail: "Championing the Kanban board and backlog, contributing to daily standups, weekly meetings with development, design, management, C-suite, and clients with insightful feedback and solutions." },
 ];
 
